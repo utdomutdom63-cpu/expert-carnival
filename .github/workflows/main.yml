@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កិច្ចការគណិតវិទ្យាថ្នាក់ទី៥</title>
+    <style>
+        /* CSS Variables for consistent coloring */
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+            --border-color: #ccc;
+            --correct-color: #d4edda;
+            --incorrect-color: #f8d7da;
+            --correct-border: #c3e6cb;
+            --incorrect-border: #f5c6cb;
+            --correct-text: #155724;
+            --incorrect-text: #721c24;
+        }
+
+        /* Basic Reset and Typography */
+        body {
+            font-family: 'Khmer OS Siemreap', 'Battambang', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* បន្ថែម CSS ថ្មីសម្រាប់ Header (Logo, ចំណងជើង, ឈ្មោះ, ថ្នាក់) */
+        .header-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-section h1 {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo-preview-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px dashed var(--border-color);
+            background-color: #f0f0f0;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .logo-preview-label:hover {
+            border-color: var(--primary-color);
+        }
+
+        .logo-preview-label img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #logo-placeholder {
+            font-size: 0.8em;
+            color: #888;
+            text-align: center;
+            position: absolute;
+        }
+
+        .student-info {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-group input {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        #student-name {
+            width: 140px;
+        }
+        
+        #student-class {
+            width: 60px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--secondary-color);
+            font-size: 1.5em;
+            margin-top: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* Part 1: Addition Styles */
+        .math-problem {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: #fff;
+            transition: background-color 0.3s;
+        }
+
+        .equation {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            font-size: 1.1em;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            width: 120px;
+            text-align: right;
+            font-family: monospace;
+            -moz-appearance: textfield; /* លុបសញ្ញាព្រួញសម្រាប់ Firefox */
+        }
+
+        /* លុបសញ្ញាព្រួញសម្រាប់ Chrome, Safari, Edge និង Opera */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"]:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            color: #666;
+        }
+
+        .feedback-msg {
+            font-size: 0.9em;
+            margin-left: 10px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        /* Status Colors */
+        .status-correct {
+            background-color: var(--correct-color);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+        }
+
+        .status-incorrect {
+            background-color: var(--incorrect-color);
+            border-color: var(--incorrect-border);
+            color: var(--incorrect-text);
+        }
+
+        .check-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+            transition: background-color 0.2s;
+            margin-left: 10px;
+        }
+
+        .check-btn:hover:not(:disabled) {
+            background-color: #45a049;
+        }
+
+        .check-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .attempts-left {
+            font-size: 0.8em;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        /* Part 2: Matching Styles */
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 20px;
+            padding: 20px 0;
+        }
+
+        .matching-list {
+            list-style: none;
+            padding: 0;
+            width: 40%;
+            z-index: 2;
+        }
+
+        .matching-item {
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .matching-item:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+        }
+
+        .matching-item.selected {
+            background-color: #e3f2fd;
+            border-color: var(--secondary-color);
+            transform: scale(1.02);
+        }
+        
+        .matching-item.locked {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .matching-item.locked.correct {
+             background-color: var(--correct-color);
+             border-color: var(--correct-border);
+             color: var(--correct-text);
+        }
+        
+         .matching-item.locked.incorrect {
+             background-color: var(--incorrect-color);
+             border-color: var(--incorrect-border);
+             color: var(--incorrect-text);
+        }
+
+        /* Canvas for drawing lines */
+        #matching-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Let clicks pass through to items */
+            z-index: 1;
+        }
+
+        .matching-feedback {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 24px;
+        }
+        
+        .reset-match-btn {
+             display: block;
+             margin: 20px auto 0;
+             background-color: #ff9800;
+             color: white;
+             border: none;
+             padding: 10px 20px;
+             border-radius: 5px;
+             cursor: pointer;
+             font-family: inherit;
+             font-size: 1em;
+        }
+        
+        .reset-match-btn:hover {
+            background-color: #f57c00;
+        }
+
+        /* Mobile Responsive Styles (សម្រួលសម្រាប់ទូរស័ព្ទ) */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            .math-problem {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 10px;
+            }
+            .equation {
+                margin-bottom: 5px;
+                font-size: 1.2em;
+            }
+            .input-group {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                width: 100%;
+            }
+            input[type="number"] {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+            .check-btn {
+                margin-left: 0;
+                width: 100%;
+                padding: 12px;
+            }
+            .feedback-msg {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+            .matching-container {
+                padding: 10px 0;
+            }
+            .matching-list {
+                width: 48%; /* ផ្តល់ទំហំធំដើម្បីឱ្យសមលើទូរស័ព្ទ */
+            }
+            .matching-item {
+                padding: 12px 5px;
+                font-size: 0.9em;
+                margin-bottom: 15px;
+                word-wrap: break-word;
+            }
+            
+            /* Responsive សម្រាប់ Header ថ្មីលើទូរស័ព្ទ */
+            .header-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .student-info {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <!-- ផ្នែកខាងឆ្វេង: Upload Logo -->
+        <div class="logo-container">
+            <input type="file" id="logo-upload" accept="image/*" style="display: none;" onchange="previewLogo(event)">
+            <label for="logo-upload" class="logo-preview-label" title="ចុចដើម្បីបញ្ចូល Logo">
+                <img id="logo-preview" src="" alt="Logo" style="display: none;">
+                <span id="logo-placeholder">+ Logo</span>
+            </label>
+        </div>
+        
+        <!-- ផ្នែកកណ្តាល: ចំណងជើង -->
+        <h1>កិច្ចការគណិតវិទ្យាថ្នាក់ទី៥</h1>
+        
+        <!-- ផ្នែកខាងស្តាំ: បញ្ចូលឈ្មោះ និងថ្នាក់ -->
+        <div class="student-info">
+            <div class="info-group">
+                <label for="student-name">ឈ្មោះ៖</label>
+                <!-- oninput កំណត់ឱ្យវាយបានតែអក្សរខ្មែរ និងការដកឃ្លា -->
+                <input type="text" id="student-name" placeholder="ឈ្មោះសិស្ស" oninput="this.value = this.value.replace(/[^\u1780-\u17FF\s]/g, '')">
+            </div>
+            <div class="info-group">
+                <label for="student-class">ថ្នាក់៖</label>
+                <input type="text" id="student-class" placeholder="ថ្នាក់ទី">
+            </div>
+        </div>
+    </div>
+
+    <!-- ផ្នែកទី១: ការបូកលេខ -->
+    <div class="section" id="part1">
+        <h2>ផ្នែកទី១៖ ចូរបំពេញចម្លើយនៃផលបូកខាងក្រោម</h2>
+        <p><em>ចំណាំ៖ ប្អូនមានឱកាសឆ្លើយ ២ ដង សម្រាប់លំហាត់នីមួយៗ។</em></p>
+
+        <div id="addition-problems">
+            <!-- Problems will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- ផ្នែកទី២: ការផ្គូផ្គង -->
+    <div class="section" id="part2">
+        <h2>ផ្នែកទី២៖ ចូរគូសផ្គូផ្គងលំហាត់ទៅនឹងចម្លើយឱ្យបានត្រឹមត្រូវ</h2>
+        <p><em>ចំណាំ៖ សូមចុចលើលំហាត់ រួចចុចលើចម្លើយដើម្បីផ្គូផ្គង។ ប្អូនអាចផ្គូផ្គងខុសបាន ២ ដងសរុប។</em></p>
+        
+        <div class="matching-feedback" id="matching-msg"></div>
+        <p style="text-align:center;" class="attempts-left">ចំនួនដងអាចខុសបាន: <span id="match-attempts-display">2</span></p>
+
+        <div class="matching-container" id="matching-area">
+            <canvas id="matching-canvas"></canvas>
+            <ul class="matching-list" id="match-questions">
+                <!-- Questions generated by JS -->
+            </ul>
+            <ul class="matching-list" id="match-answers">
+                <!-- Answers generated by JS -->
+            </ul>
+        </div>
+        <button class="reset-match-btn" id="reset-lines-btn" style="display:none;">លុបខ្សែបន្ទាត់ដែលខុស</button>
+    </div>
+</div>
+
+<script>
+    // --- ផ្នែក Header: Upload Logo Logic ---
+    function previewLogo(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('logo-preview');
+                const placeholder = document.getElementById('logo-placeholder');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // --- ផ្នែកទី១ Logic ---
+
+    // Data for addition problems (5 digits + 4 digits)
+    const additionData = [
+        { id: 'q1', num1: 24567, num2: 3452, answer: 28019 },
+        { id: 'q2', num1: 58901, num2: 4120, answer: 63021 },
+        { id: 'q3', num1: 12345, num2: 9876, answer: 22221 },
+        { id: 'q4', num1: 80500, num2: 1500, answer: 82000 },
+        { id: 'q5', num1: 45678, num2: 4322, answer: 50000 }
+    ];
+
+    // Track attempts for each addition problem
+    const additionAttempts = {};
+    const maxAdditionAttempts = 2;
+
+    function renderAdditionProblems() {
+        const container = document.getElementById('addition-problems');
+        container.innerHTML = '';
+
+        additionData.forEach((data, index) => {
+            additionAttempts[data.id] = 0; // Initialize attempts
+
+            const probDiv = document.createElement('div');
+            probDiv.className = 'math-problem';
+            probDiv.id = `container-${data.id}`;
+
+            const eqSpan = document.createElement('span');
+            eqSpan.className = 'equation';
+            // Format numbers with commas for readability
+            eqSpan.innerHTML = `${index + 1}. &nbsp;&nbsp; ${data.num1.toLocaleString()} + ${data.num2.toLocaleString()} = `;
+
+            const inputGroup = document.createElement('div');
+            inputGroup.className = 'input-group';
+            
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.id = `input-${data.id}`;
+            input.placeholder = 'ចម្លើយ';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'check-btn';
+            checkBtn.innerText = 'ផ្ទៀងផ្ទាត់';
+            checkBtn.onclick = () => checkAddition(data.id, data.answer);
+
+            const feedbackSpan = document.createElement('span');
+            feedbackSpan.className = 'feedback-msg';
+            feedbackSpan.id = `feedback-${data.id}`;
+
+            const attemptSpan = document.createElement('span');
+            attemptSpan.className = 'attempts-left';
+            attemptSpan.id = `attempts-${data.id}`;
+            attemptSpan.innerText = `(សល់ ${maxAdditionAttempts} ដង)`;
+
+            inputGroup.appendChild(input);
+            inputGroup.appendChild(checkBtn);
+            inputGroup.appendChild(feedbackSpan);
+            inputGroup.appendChild(attemptSpan);
+
+            probDiv.appendChild(eqSpan);
+            probDiv.appendChild(inputGroup);
+
+            container.appendChild(probDiv);
+        });
+    }
+
+    function checkAddition(id, correctAnswer) {
+        const inputEl = document.getElementById(`input-${id}`);
+        const containerEl = document.getElementById(`container-${id}`);
+        const feedbackEl = document.getElementById(`feedback-${id}`);
+        const attemptEl = document.getElementById(`attempts-${id}`);
+        const btnEl = inputEl.nextElementSibling;
+
+        const userAnswer = parseInt(inputEl.value.trim(), 10);
+
+        if (isNaN(userAnswer)) {
+            alert('សូមបញ្ចូលលេខជាមុនសិន!');
+            return;
+        }
+
+        additionAttempts[id]++;
+        const attemptsLeft = maxAdditionAttempts - additionAttempts[id];
+        attemptEl.innerText = `(សល់ ${attemptsLeft} ដង)`;
+
+        // Reset classes
+        containerEl.classList.remove('status-correct', 'status-incorrect');
+
+        if (userAnswer === correctAnswer) {
+            // Correct
+            containerEl.classList.add('status-correct');
+            feedbackEl.innerText = '✔️ ត្រឹមត្រូវ!';
+            feedbackEl.style.color = 'var(--correct-text)';
+            // Disable further input
+            inputEl.disabled = true;
+            btnEl.disabled = true;
+            attemptEl.innerText = '';
+        } else {
+            // Incorrect
+            containerEl.classList.add('status-incorrect');
+            if (attemptsLeft > 0) {
+                feedbackEl.innerText = '❌ ខុសហើយ សាកម្តងទៀត';
+                feedbackEl.style.color = 'var(--incorrect-text)';
+                inputEl.value = ''; // clear input for retry
+                inputEl.focus();
+            } else {
+                feedbackEl.innerText = `❌ ខុសហើយ! (ចម្លើយ: ${correctAnswer})`;
+                feedbackEl.style.color = 'var(--incorrect-text)';
+                // Disable further input after max attempts
+                inputEl.disabled = true;
+                btnEl.disabled = true;
+                attemptEl.innerText = '(អស់ឱកាស)';
+            }
+        }
+    }
+
+
+    // --- ផ្នែកទី២ Logic ---
+
+    // Data for matching (Mixed operations for variety, or keep it addition/subtraction)
+    const matchingPairs = [
+        { id: 'm1', qText: '450 + 250', aText: '700', value: 700 },
+        { id: 'm2', qText: '1000 - 350', aText: '650', value: 650 },
+        { id: 'm3', qText: '125 × 4', aText: '500', value: 500 },
+        { id: 'm4', qText: '900 ÷ 3', aText: '300', value: 300 },
+        { id: 'm5', qText: '550 + 450', aText: '1000', value: 1000 }
+    ];
+
+    let questions = [];
+    let answers = [];
+    
+    // State variables for drawing lines
+    let selectedQuestion = null;
+    let selectedAnswer = null;
+    let lines = []; // Store drawn lines: {qId, aId, color}
+    let matchedQuestions = new Set();
+    let matchedAnswers = new Set();
+    
+    // Total allowed global mistakes for matching
+    const maxMatchingMistakes = 2;
+    let matchingMistakes = 0;
+
+    const canvas = document.getElementById('matching-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Utility function to shuffle array
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function renderMatchingList() {
+        // Prepare questions and shuffled answers
+        questions = [...matchingPairs];
+        answers = shuffleArray([...matchingPairs]);
+
+        const qList = document.getElementById('match-questions');
+        const aList = document.getElementById('match-answers');
+        
+        qList.innerHTML = '';
+        aList.innerHTML = '';
+
+        questions.forEach((q) => {
+            const li = document.createElement('li');
+            li.className = 'matching-item question';
+            li.id = `q-${q.id}`;
+            li.dataset.id = q.id;
+            li.innerText = q.qText;
+            li.onclick = () => handleItemClick(li, 'question');
+            qList.appendChild(li);
+        });
+
+        answers.forEach((a) => {
+            const li = document.createElement('li');
+            li.className = 'matching-item answer';
+            li.id = `a-${a.id}`;
+            li.dataset.id = a.id;
+            li.innerText = a.aText;
+            li.onclick = () => handleItemClick(li, 'answer');
+            aList.appendChild(li);
+        });
+        
+        resizeCanvas();
+    }
+
+    function handleItemClick(element, type) {
+        if (matchingMistakes >= maxMatchingMistakes && !element.classList.contains('locked')) {
+            showMatchMessage('អ្នកអស់ឱកាសផ្គូផ្គងហើយ!', 'red');
+            return;
+        }
+
+        // Ignore if already successfully matched (locked)
+        if (element.classList.contains('locked')) return;
+
+        // Deselect previous of same type
+        document.querySelectorAll(`.matching-item.${type}`).forEach(el => {
+            if (!el.classList.contains('locked')) el.classList.remove('selected');
+        });
+
+        element.classList.add('selected');
+
+        if (type === 'question') {
+            selectedQuestion = element;
+        } else {
+            selectedAnswer = element;
+        }
+
+        // If both are selected, check match
+        if (selectedQuestion && selectedAnswer) {
+            checkMatch();
+        }
+    }
+
+    function checkMatch() {
+        const qId = selectedQuestion.dataset.id;
+        const aId = selectedAnswer.dataset.id;
+        
+        // Find the actual data objects to verify
+        const qData = matchingPairs.find(p => p.id === qId);
+        const aData = matchingPairs.find(p => p.id === aId);
+
+        let isCorrect = (qData.value === aData.value);
+
+        if (isCorrect) {
+            // Correct Match
+            selectedQuestion.classList.remove('selected');
+            selectedAnswer.classList.remove('selected');
+            
+            selectedQuestion.classList.add('locked', 'correct');
+            selectedAnswer.classList.add('locked', 'correct');
+            
+            matchedQuestions.add(qId);
+            matchedAnswers.add(aId);
+            
+            lines.push({
+                qEl: selectedQuestion,
+                aEl: selectedAnswer,
+                color: '#4CAF50', // Green
+                isCorrect: true
+            });
+            
+            showMatchMessage('✔️ ត្រឹមត្រូវ!', 'green');
+
+            // Check if all done
+            if (matchedQuestions.size === matchingPairs.length) {
+                setTimeout(() => showMatchMessage('🎉 អបអរសាទរ! អ្នកបានផ្គូផ្គងត្រូវទាំងអស់!', 'green'), 500);
+            }
+
+        } else {
+            // Incorrect Match
+            matchingMistakes++;
+            updateAttemptsDisplay();
+            
+            selectedQuestion.classList.remove('selected');
+            selectedAnswer.classList.remove('selected');
+            
+            // Draw a red line temporarily or until reset
+            lines.push({
+                qEl: selectedQuestion,
+                aEl: selectedAnswer,
+                color: '#f44336', // Red
+                isCorrect: false
+            });
+            
+            if (matchingMistakes >= maxMatchingMistakes) {
+                showMatchMessage('❌ ខុសហើយ! អ្នកអស់ឱកាស (២ដង) សម្រាប់ផ្នែកនេះ។', 'red');
+                lockAllUnmatched();
+            } else {
+                showMatchMessage('❌ ខុសហើយ! សូមសាកល្បងម្ដងទៀត។', 'red');
+                document.getElementById('reset-lines-btn').style.display = 'block';
+            }
+        }
+        
+        selectedQuestion = null;
+        selectedAnswer = null;
+        drawLines();
+    }
+
+    function showMatchMessage(msg, color) {
+        const msgEl = document.getElementById('matching-msg');
+        msgEl.innerText = msg;
+        msgEl.style.color = color;
+    }
+    
+    function updateAttemptsDisplay() {
+        const left = Math.max(0, maxMatchingMistakes - matchingMistakes);
+        document.getElementById('match-attempts-display').innerText = left;
+    }
+
+    function lockAllUnmatched() {
+        document.querySelectorAll('.matching-item').forEach(el => {
+            if (!el.classList.contains('locked')) {
+                el.classList.add('locked');
+            }
+        });
+        document.getElementById('reset-lines-btn').style.display = 'none';
+    }
+
+    // Canvas drawing logic
+    function resizeCanvas() {
+        const container = document.getElementById('matching-area');
+        canvas.width = container.offsetWidth;
+        canvas.height = container.offsetHeight;
+        drawLines();
+    }
+
+    function drawLines() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Use relative positioning based on container
+        const containerRect = document.getElementById('matching-area').getBoundingClientRect();
+
+        lines.forEach(line => {
+            const qRect = line.qEl.getBoundingClientRect();
+            const aRect = line.aEl.getBoundingClientRect();
+
+            // Calculate start point (right middle of question box)
+            const startX = qRect.right - containerRect.left;
+            const startY = qRect.top - containerRect.top + (qRect.height / 2);
+
+            // Calculate end point (left middle of answer box)
+            const endX = aRect.left - containerRect.left;
+            const endY = aRect.top - containerRect.top + (aRect.height / 2);
+
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.strokeStyle = line.color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // Draw dots at ends
+            ctx.beginPath();
+            ctx.arc(startX, startY, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = line.color;
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(endX, endY, 5, 0, 2 * Math.PI);
+            ctx.fill();
+        });
+    }
+
+    // Reset incorrect lines
+    document.getElementById('reset-lines-btn').addEventListener('click', () => {
+        lines = lines.filter(line => line.isCorrect); // Keep only correct lines
+        drawLines();
+        document.getElementById('reset-lines-btn').style.display = 'none';
+        showMatchMessage('បានលុបខ្សែខុស។ សូមបន្តផ្គូផ្គង។', 'black');
+    });
+
+    // Initialize everything when window loads
+    window.onload = () => {
+        renderAdditionProblems();
+        renderMatchingList();
+        
+        // Handle window resize for canvas
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+        
+        // Handle screen rotation on mobile devices
+        window.addEventListener('orientationchange', () => {
+            setTimeout(resizeCanvas, 300); // Wait slightly for the browser layout to settle
+        });
+    };
+
+</script>
+</body>
+</html>
